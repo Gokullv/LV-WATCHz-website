@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LV Watchz</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* You can move this to styles.css later */
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0c0c0c;
+            color: #fff;
+        }
+
+        .auth-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('images/luxury-bg.jpg') center/cover no-repeat;
+            position: relative;
+        }
+
+        .auth-box {
+            width: 420px;
+            background: rgba(0,0,0,0.75);
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(12px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #f2d16b;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #111;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: gold;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, #f2d16b, #c9a33b);
+            border: none;
+            color: #111;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: linear-gradient(90deg, #ffdd75, #e0b44a);
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 10px;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .switch-link:hover {
+            color: gold;
+        }
+
+        /* Hide forms initially */
+        #signupForm { display: none; }
+
+    </style>
+
+    <script>
+        function showLogin() {
+            document.getElementById("loginForm").style.display = "block";
+            document.getElementById("signupForm").style.display = "none";
+        }
+
+        function showSignup() {
+            document.getElementById("signupForm").style.display = "block";
+            document.getElementById("loginForm").style.display = "none";
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <div class="auth-box">
+
+            <!-- Login Form -->
+            <form id="loginForm">
+                <h2>Login</h2>
+
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+
+                <button class="btn">Login</button>
+
+                <p class="switch-link" onclick="showSignup()">Don’t have an account? Sign Up</p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm">
+                <h2>Create Account</h2>
+
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Create Password" required>
+
+                <button class="btn">Sign Up</button>
+
+                <p class="switch-link" onclick="showLogin()">Already have an account? Login</p>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
